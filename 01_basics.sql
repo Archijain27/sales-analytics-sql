@@ -55,14 +55,12 @@ ORDER BY units_sold DESC;
 -- is used as the available fulfillment timestamp.
 SELECT
     ROUND(
-        AVG(
-            EXTRACT(EPOCH FROM (o.shipped_date - o.required_date)) / 86400.0
-        )::numeric,
+        AVG(shipped_date - required_date)::numeric,
         2
     ) AS avg_shipping_delay_days
-FROM orders AS o
-WHERE o.shipped_date IS NOT NULL
-  AND o.required_date IS NOT NULL;
+FROM orders
+WHERE shipped_date IS NOT NULL
+  AND required_date IS NOT NULL;
 
 
 -- Q5. Orders by customer state/region
